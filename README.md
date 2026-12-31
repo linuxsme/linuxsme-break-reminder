@@ -4,6 +4,12 @@ A portable Windows 11 tray app that reminds you to take a **17 minute break afte
 
 No installer. No administrator rights. No network access. No background service. One EXE.
 
+## Links
+
+- Website: https://linuxsme.com/
+- YouTube: https://www.youtube.com/@linuxsme1776
+- Download the portable ZIP: https://filestore.hometunnel.org/posts/2026/12/31/break-reminder-v1/LinuxSME-BreakReminder-v1.0.0-portable.zip
+
 ## Quick start
 
 1. Copy `LinuxSME-BreakReminder-v1.0.0.exe` anywhere you can write, for example `C:\Users\<you>\Tools\BreakReminder\` or a USB stick.

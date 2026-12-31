@@ -10,7 +10,7 @@
 [![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512bd4.svg)](https://learn.microsoft.com/en-us/dotnet/framework/get-started/system-requirements)
 [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-0ea5e9.svg)](#verified-results-2026-12-31-windows-11-test-vm)
 
-[Website](https://linuxsme.com/) · [YouTube](https://www.youtube.com/@linuxsme1776) · [Download portable ZIP](https://filestore.hometunnel.org/posts/2026/12/31/break-reminder-v1/LinuxSME-BreakReminder-v1.0.0-portable.zip)
+[Website](https://linuxsme.com/) · [YouTube](https://www.youtube.com/@linuxsme) · [Download portable ZIP](https://filestore.hometunnel.org/posts/2026/12/31/break-reminder-v1/LinuxSME-BreakReminder-v1.0.0-portable.zip)
 
 <img src="https://filestore.hometunnel.org/posts/2026/12/31/break-reminder-v1/break-reminder-overlay.png" alt="LinuxSME Break Reminder full-screen break overlay showing Time for a break, a 17:00 countdown, a progress bar, and Snooze 5 min and Skip break buttons" width="720">
 
@@ -185,7 +185,7 @@ If you already own a code-signing certificate, provide its PFX file (securely, n
 LinuxSME publishes practical, tested guides and open-source tools for Linux, cloud, automation and AI. Break Reminder is part of the **Projects & Learning Journal**.
 
 - Website: https://linuxsme.com/
-- YouTube: https://www.youtube.com/@linuxsme1776
+- YouTube: https://www.youtube.com/@linuxsme
 - GitHub: https://github.com/linuxsme
 
 ## License

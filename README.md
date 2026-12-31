@@ -1,14 +1,37 @@
-# LinuxSME Break Reminder v1.0.0
+<div align="center">
+
+# LinuxSME Break Reminder
+
+**A portable Windows 11 tray app: 57 minutes of focused work, then a 17-minute full-screen break.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE.txt)
+[![Platform: Windows 11](https://img.shields.io/badge/Platform-Windows%2011-0078d4.svg)](#quick-start)
+[![C# / WinForms](https://img.shields.io/badge/C%23-WinForms-512bd4.svg)](#design-notes-for-reviewers)
+[![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512bd4.svg)](https://learn.microsoft.com/en-us/dotnet/framework/get-started/system-requirements)
+[![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-0ea5e9.svg)](#verified-results-2026-12-31-windows-11-test-vm)
+
+[Website](https://linuxsme.com/) · [YouTube](https://www.youtube.com/@linuxsme1776) · [Download portable ZIP](https://filestore.hometunnel.org/posts/2026/12/31/break-reminder-v1/LinuxSME-BreakReminder-v1.0.0-portable.zip)
+
+<img src="https://filestore.hometunnel.org/posts/2026/12/31/break-reminder-v1/break-reminder-overlay.png" alt="LinuxSME Break Reminder full-screen break overlay showing Time for a break, a 17:00 countdown, a progress bar, and Snooze 5 min and Skip break buttons" width="720">
+
+</div>
 
 A portable Windows 11 tray app that reminds you to take a **17 minute break after every 57 minutes of work**. Both times are configurable. When a break starts, a full-screen always-on-top break screen covers every monitor; **Snooze 5 min** and **Skip break** are available on the main display.
 
 No installer. No administrator rights. No network access. No background service. One EXE.
 
-## Links
+## Table of Contents
 
-- Website: https://linuxsme.com/
-- YouTube: https://www.youtube.com/@linuxsme1776
-- Download the portable ZIP: https://filestore.hometunnel.org/posts/2026/12/31/break-reminder-v1/LinuxSME-BreakReminder-v1.0.0-portable.zip
+- [Quick start](#quick-start)
+- [What happens](#what-happens)
+- [Settings](#settings)
+- [Optional: start with Windows without admin](#optional-start-with-windows-without-admin)
+- [Build and test from source](#build-and-test-from-source)
+- [Verified results](#verified-results-2026-12-31-windows-11-test-vm)
+- [Code signing](#code-signing-status-and-how-to-finish-it)
+- [Design notes](#design-notes-for-reviewers)
+- [LinuxSME](#linuxsme)
+- [License](#license)
 
 ## Quick start
 
@@ -87,7 +110,7 @@ test-results\                       verification evidence (unit tests, self-test
 
 The single EXE is self-contained on Windows 11 x64: it uses only .NET Framework 4.8, which ships with Windows 11. No separate runtime install is needed. Other architectures were not tested.
 
-## Build and test on the HOME VM
+## Build and test from source
 
 Built with the C# compiler that ships with Windows, no NuGet packages and no network:
 
@@ -105,11 +128,11 @@ LinuxSME-BreakReminder-v1.0.0.exe --test-run C:\temp\br-test --work-seconds 2 --
 
 It exercises the first break overlay, the Snooze button, the Skip button, the automatic end of a break, settings dialog validation and the tray menu, writes `result.json` and PNG renders, and exits. It never reads or writes user settings.
 
-On the HOME VM the non-elevated run was done in the same SSH session with a restricted token (`runas /trustlevel:0x20000`), which is why `isAdministrator` is `false` and `userInteractive` is `false`. An interactive RDP run was not performed.
+On the test VM the non-elevated run was done in the same SSH session with a restricted token (`runas /trustlevel:0x20000`), which is why `isAdministrator` is `false` and `userInteractive` is `false`. An interactive RDP run was not performed.
 
 `tests\run-interactive-selftest.ps1` is included for a future interactive check: it registers a temporary scheduled task for the already logged-on user with `RunLevel Limited`, starts one cycle, and always unregisters the task in a `finally` block. It was **not run** in this test cycle. Run it yourself on the Windows test VM if you want the overlay exercised on the live desktop.
 
-## Verified results (2026-12-31, HOME VM)
+## Verified results (2026-12-31, Windows 11 test VM)
 
 - Build OS: Windows 11 (10.0.26300.10251), isolated test VM
 - Compiler: .NET Framework `csc.exe` 14.8.10001.0; target: AnyCPU, WinExe, manifest `asInvoker`, icon embedded
@@ -118,7 +141,7 @@ On the HOME VM the non-elevated run was done in the same SSH session with a rest
 - Core unit tests: **25 / 25 passed** (details in `test-results\build\core-tests.txt`)
 - End-to-end EXE self-test as a non-admin restricted token: **23 / 23 checks passed**, `isAdministrator=false`, exit code 0 (details in `test-results\selftest-limited-final\result.json` and `break-overlay-1.png`, `break-overlay-2.png`)
 - Single-instance check: first normal launch stayed alive, second launch exited 0 without creating a second instance, no settings file created by merely running
-- Microsoft Defender on HOME VM (signatures 1.469.49.0, real-time protection on): custom scan of the EXE reported **no threats** (exit code 0)
+- Microsoft Defender on test VM (signatures 1.469.49.0, real-time protection on): custom scan of the EXE reported **no threats** (exit code 0)
 - Authenticode: **NotSigned** (see below)
 
 ### What was not verified
@@ -132,7 +155,7 @@ On the HOME VM the non-elevated run was done in the same SSH session with a rest
 
 The delivered EXE is **not Authenticode-signed**, so Windows SmartScreen may show "Windows protected your PC / Unknown publisher" the first time it is downloaded with Mark-of-the-Web or run on a PC that enforces reputation checks. A self-signed certificate does **not** solve this: Windows on other PCs does not trust it, and SmartScreen still warns. Adding the self-signed root to Trusted Root / Trusted Publishers would require a security change on every target PC and was deliberately not done.
 
-To sign once you have a CA-issued code-signing certificate (PFX or already installed in `Cert:\CurrentUser\My`), run on the HOME VM:
+To sign once you have a CA-issued code-signing certificate (PFX or already installed in `Cert:\CurrentUser\My`), run on the test VM:
 
 ```powershell
 # With a PFX (you will be prompted for its password):
@@ -144,7 +167,7 @@ To sign once you have a CA-issued code-signing certificate (PFX or already insta
 
 The script uses `Set-AuthenticodeSignature` with SHA-256 and a public timestamp server, prints the resulting status and fails if it is not `Valid`. It is included for convenience and has not been run against a real CA-issued certificate. OV certificates build SmartScreen reputation over time; EV certificates (hardware/token or cloud HSM) usually earn reputation immediately. No free publicly trusted code-signing certificate is known to be available, so no certificate was purchased or requested from a paid service under the free-only constraint.
 
-If you already own a code-signing certificate, provide its PFX file (securely, not in chat) or tell me its thumbprint on the HOME VM and I can sign and re-verify the build.
+If you already own a code-signing certificate, provide its PFX file (securely, not in chat) or tell me its thumbprint on the test VM and I can sign and re-verify the build.
 
 ## Design notes for reviewers
 
@@ -154,6 +177,16 @@ If you already own a code-signing certificate, provide its PFX file (securely, n
 - **Portable settings** prefer the EXE folder and fall back to `%LOCALAPPDATA%` only when it is not writable. Writes are atomic with a temporary file and cleanup.
 - **Single instance** via a per-session named mutex (`Local\`), so no administrator rights are needed.
 - **No security-evasion code**: the source is included so your security team can review exactly what it does.
+
+## LinuxSME
+
+**Linux. Cloud. Automation. AI.**
+
+LinuxSME publishes practical, tested guides and open-source tools for Linux, cloud, automation and AI. Break Reminder is part of the **Projects & Learning Journal**.
+
+- Website: https://linuxsme.com/
+- YouTube: https://www.youtube.com/@linuxsme1776
+- GitHub: https://github.com/linuxsme
 
 ## License
 

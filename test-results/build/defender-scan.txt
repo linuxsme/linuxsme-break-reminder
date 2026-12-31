@@ -1,0 +1,10 @@
+Defender scan on HOME VM
+TimestampUtc: 2026-12-31T08:27:19.9848593Z
+Signature: 1.469.49.0
+EXE: .\release\LinuxSME-BreakReminder-v1.0.0.exe
+SHA256: df940ccc19d46d2ccdff911d15039b25dd07cd0e8730e42c7c85eb4d98885217
+Scan starting...
+Scan finished.
+Scanning .\release\LinuxSME-BreakReminder-v1.0.0.exe found no threats.
+ExitCode: 0
+

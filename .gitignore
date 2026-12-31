@@ -1,0 +1,9 @@
+build/
+release/
+package/
+*.tmp-*
+BreakReminder.settings.ini
+test-results/selftest-session0/
+test-results/selftest-limited/
+test-results/selftest-interactive/
+test-results/doc-images/

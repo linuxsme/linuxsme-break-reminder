@@ -1,0 +1,31 @@
+{
+    "timestampUtc":  "2026-12-31T08:24:14.5490642Z",
+    "root":  ".",
+    "outputDirectory":  ".\\release",
+    "isAdministratorToken":  true,
+    "csc":  "C:\\WINDOWS\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "cscVersion":  "Microsoft (R) Visual C# Compiler version 14.8.10001.0",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "steps":  [
+                  {
+                      "name":  "core-unit-tests",
+                      "exitCode":  0,
+                      "output":  "test-results/core-tests.txt"
+                  },
+                  {
+                      "name":  "compile-application",
+                      "exitCode":  0,
+                      "output":  ".\\release\\LinuxSME-BreakReminder-v1.0.0.exe"
+                  }
+              ],
+    "success":  true,
+    "exe":  {
+                "path":  ".\\release\\LinuxSME-BreakReminder-v1.0.0.exe",
+                "bytes":  106496,
+                "sha256":  "df940ccc19d46d2ccdff911d15039b25dd07cd0e8730e42c7c85eb4d98885217",
+                "fileVersion":  "1.0.0.0",
+                "productName":  "LinuxSME Break Reminder",
+                "authenticodeStatus":  "NotSigned",
+                "signer":  null
+            }
+}
